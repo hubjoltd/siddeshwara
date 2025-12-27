@@ -80,6 +80,20 @@ export default function Contact() {
               className="w-full h-full grayscale hover:grayscale-0 transition-all duration-500"
             />
           </div>
+
+          {/* Privacy Policy Link */}
+          <div className="text-center mt-12 pt-6 border-t border-border/50">
+            <p className="text-sm text-muted-foreground mb-3">
+              We respect your privacy
+            </p>
+            <a 
+              href="/privacy"
+              className="text-primary hover:underline font-medium transition-colors"
+              data-testid="link-privacy-policy"
+            >
+              Read Our Privacy Policy
+            </a>
+          </div>
         </div>
       </div>
     </PageTransition>

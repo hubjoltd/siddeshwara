@@ -12,6 +12,7 @@ import ProductDetail from "@/pages/ProductDetail";
 import Services from "@/pages/Services";
 import Rates from "@/pages/Rates";
 import Contact from "@/pages/Contact";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
           <Route path="/services" component={Services} />
           <Route path="/rates" component={Rates} />
           <Route path="/contact" component={Contact} />
+          <Route path="/privacy" component={PrivacyPolicy} />
           <Route component={NotFound} />
         </Switch>
       </AnimatePresence>
