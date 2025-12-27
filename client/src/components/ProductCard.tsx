@@ -2,18 +2,27 @@ import { Product } from "@shared/schema";
 import { motion } from "framer-motion";
 import { Tag, CheckCircle2, XCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { useLocation } from "wouter";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const [, setLocation] = useLocation();
+
+  const handleClick = () => {
+    setLocation(`/product?id=${product.id}`);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -5 }}
       transition={{ duration: 0.3 }}
+      onClick={handleClick}
+      className="cursor-pointer"
     >
       <Card className="h-full overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col group bg-card">
         <div className="relative aspect-square overflow-hidden bg-muted">

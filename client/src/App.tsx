@@ -8,6 +8,7 @@ import { BottomNav } from "@/components/BottomNav";
 
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
+import ProductDetail from "@/pages/ProductDetail";
 import Services from "@/pages/Services";
 import Rates from "@/pages/Rates";
 import Contact from "@/pages/Contact";
@@ -20,6 +21,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/products" component={Products} />
+          <Route path="/product" component={ProductDetail} />
           <Route path="/services" component={Services} />
           <Route path="/rates" component={Rates} />
           <Route path="/contact" component={Contact} />
