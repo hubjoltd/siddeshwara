@@ -43,22 +43,22 @@ export class DatabaseStorage implements IStorage {
     const existingcats = await this.getCategories();
     if (existingcats.length > 0) return;
 
-    // Seed Categories with improved images
+    // Seed Categories - using reliable image service
     const cats = await db.insert(categories).values([
-      { name: "Wiring & Cables", slug: "wiring", image: "https://images.unsplash.com/photo-1614024266980-cc2e7f1fd062?w=800&q=80" },
-      { name: "Switches & Sockets", slug: "switches", image: "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=800&q=80" },
-      { name: "Lighting", slug: "lighting", image: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=800&q=80" },
-      { name: "Fans & Cooling", slug: "fans", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" },
+      { name: "Wiring & Cables", slug: "wiring", image: "https://picsum.photos/400/300?random=1" },
+      { name: "Switches & Sockets", slug: "switches", image: "https://picsum.photos/400/300?random=2" },
+      { name: "Lighting", slug: "lighting", image: "https://picsum.photos/400/300?random=3" },
+      { name: "Fans & Cooling", slug: "fans", image: "https://picsum.photos/400/300?random=4" },
     ]).returning();
 
-    // Seed Products with improved images
+    // Seed Products with reliable images
     await db.insert(products).values([
       { 
         categoryId: cats[0].id, 
         name: "Finolex Copper Wire 2.5mm", 
         description: "Premium quality copper wiring for safe and reliable electrical connections.", 
         priceRange: "₹2,500 - ₹3,000",
-        image: "https://images.unsplash.com/photo-1585239852356-5cda3104357f?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=5",
         specifications: { "Length": "90m", "Material": "Pure Copper", "Rating": "1100V" }
       },
       { 
@@ -66,7 +66,7 @@ export class DatabaseStorage implements IStorage {
         name: "Havells FRLS Cable 1.5mm", 
         description: "Fire resistant low smoke cable for enhanced safety.", 
         priceRange: "₹1,800 - ₹2,200",
-        image: "https://images.unsplash.com/photo-1544724569-5f546fd6dd2d?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=6",
         specifications: { "Length": "80m", "Type": "FRLS", "Rating": "1100V" }
       },
       { 
@@ -74,7 +74,7 @@ export class DatabaseStorage implements IStorage {
         name: "Anchor Roma Switch 1-Way", 
         description: "Smooth and durable modular switch with long lifespan.", 
         priceRange: "₹45 - ₹60",
-        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=7",
         specifications: { "Type": "1 Way", "Current": "6A", "Color": "White" }
       },
       { 
@@ -82,7 +82,7 @@ export class DatabaseStorage implements IStorage {
         name: "Anchor Roma Socket 2-Pin", 
         description: "Safe and certified electrical socket for all devices.", 
         priceRange: "₹60 - ₹80",
-        image: "https://images.unsplash.com/photo-1598848212624-11f2ae2bc9cc?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=8",
         specifications: { "Type": "2-Pin", "Current": "6A", "Color": "White" }
       },
       { 
@@ -90,7 +90,7 @@ export class DatabaseStorage implements IStorage {
         name: "Philips 9W LED Bulb Cool Day Light", 
         description: "Energy-efficient LED bulb with excellent brightness and long lifespan.", 
         priceRange: "₹90 - ₹110",
-        image: "https://images.unsplash.com/photo-1567645064434-72750014e058?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=9",
         specifications: { "Power": "9W", "Base": "B22", "Lumens": "900lm" },
         inStock: true
       },
@@ -99,7 +99,7 @@ export class DatabaseStorage implements IStorage {
         name: "Orpat 5W LED Bulb Warm White", 
         description: "Perfect for ambient lighting with warm color temperature.", 
         priceRange: "₹65 - ₹85",
-        image: "https://images.unsplash.com/photo-1591290621749-8f59e3cabbb9?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=10",
         specifications: { "Power": "5W", "Base": "B22", "CCT": "3000K" },
         inStock: true
       },
@@ -108,7 +108,7 @@ export class DatabaseStorage implements IStorage {
         name: "Bajaj CFL 23W Energy Saver", 
         description: "Budget-friendly energy saving bulb with extended life.", 
         priceRange: "₹75 - ₹95",
-        image: "https://images.unsplash.com/photo-1558139296-d1f80a2c0f0d?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=11",
         specifications: { "Power": "23W", "Base": "B22", "Life": "8000 hrs" },
         inStock: true
       },
@@ -117,7 +117,7 @@ export class DatabaseStorage implements IStorage {
         name: "Crompton Aura 48-Inch Ceiling Fan", 
         description: "Powerful fan with low noise operation and elegant design.", 
         priceRange: "₹1,800 - ₹2,200",
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=12",
         specifications: { "Size": "48 inches", "Blades": "3", "Speed": "5+Off" },
         inStock: true
       },
@@ -126,7 +126,7 @@ export class DatabaseStorage implements IStorage {
         name: "Orient Electric Alto 1200mm Fan", 
         description: "High-speed fan suitable for large rooms with smooth operation.", 
         priceRange: "₹1,500 - ₹1,800",
-        image: "https://images.unsplash.com/photo-1607281842361-ae4d1f10f95f?w=800&q=80",
+        image: "https://picsum.photos/500/500?random=13",
         specifications: { "Size": "1200mm", "Type": "Ceiling", "Speed": "3-Speed" },
         inStock: true
       },
